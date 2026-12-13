@@ -13758,3 +13758,16 @@ ol.wp-block-latest-comments li {
     top: 0;
   }
 }
+
+/* Keep the existing desktop and mobile navigation in view while scrolling. */
+body {
+  overflow-x: clip;
+}
+
+#apus-header,
+#apus-header-mobile {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background-color: #fff;
+}
