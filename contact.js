@@ -13,20 +13,18 @@ document.addEventListener('submit', async (event) => {
     form.classList.remove(form.dataset.status || 'init');
     form.classList.add(status);
     form.dataset.status = status;
-    output.removeAttribute('aria-hidden');
-    output.setAttribute('role', 'status');
-    output.textContent = message;
+    if (output) {
+      output.removeAttribute('aria-hidden');
+      output.setAttribute('role', 'status');
+      output.textContent = message;
+    }
   };
-  if (form.dataset.contact === 'preview') {
-    announce('failed', 'This is a review build. Your message was not sent.');
-    return;
-  }
 
   form.dataset.pending = 'true';
   const spinner = form.querySelector('.wpcf7-spinner');
   if (spinner) spinner.style.visibility = 'visible';
   try {
-    const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+    const response = await fetch('/contact.php', { method: 'POST', body: new FormData(form) });
     const result = await response.json();
     announce(response.ok ? 'sent' : 'failed', result.message);
     if (response.ok) form.reset();
@@ -37,4 +35,3 @@ document.addEventListener('submit', async (event) => {
     if (spinner) spinner.style.removeProperty('visibility');
   }
 }, true);
-
